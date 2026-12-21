@@ -7,60 +7,92 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <h1>🌱 Gartenliste</h1>
-  <div class="top-right">
-    <label class="test-toggle" title="Zeit läuft stark beschleunigt">
-      <input type="checkbox" id="testMode"> Testmodus
-    </label>
-    <select id="testFactor" hidden>
-      <option value="60">×60</option>
-      <option value="600" selected>×600</option>
-      <option value="6000">×6000</option>
-    </select>
-  </div>
-</header>
-<div id="banner" class="banner" hidden></div>
-
-<!-- Spiel -->
-<main id="gameView" class="game">
-  <section class="field" aria-label="Acker">
+<div class="scene">
+  <div class="sky" aria-hidden="true">
     <div class="sun"></div>
-    <div class="cloud c1"></div><div class="cloud c2"></div>
-    <div class="beds" id="beds"></div>
-    <div class="fence"></div>
-  </section>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="hills"></div>
+  </div>
 
-  <aside class="side">
-    <section class="stand" aria-label="Marktstand">
-      <div class="awning"></div>
-      <div class="stand-body">
-        <h2>Samenstand</h2>
-        <div class="packets" id="packets"></div>
-        <form id="taskForm" class="taskform" hidden>
-          <label for="taskInput">Was steht auf der Packung?</label>
-          <input id="taskInput" maxlength="120" placeholder="z. B. Wäsche aufhängen" autocomplete="off">
-          <p class="hint" id="plantHint">Schreibe die Aufgabe auf und klicke dann auf ein freies Beet.</p>
-          <button type="button" class="link" id="cancelSeed">Abbrechen</button>
-        </form>
-      </div>
-      <div class="counter"></div>
-    </section>
+  <header class="top">
+    <h1>🌱 Gartenliste</h1>
+    <div class="top-right">
+      <label class="test-toggle" title="Zeit läuft stark beschleunigt">
+        <input type="checkbox" id="testMode"> Testmodus
+      </label>
+      <select id="testFactor" hidden>
+        <option value="60">×60</option>
+        <option value="600" selected>×600</option>
+        <option value="6000">×6000</option>
+      </select>
+    </div>
+  </header>
+  <div id="banner" class="banner" hidden></div>
 
-    <section class="basket-box" aria-label="Erntekorb">
-      <svg viewBox="0 0 120 70" class="basket" aria-hidden="true">
-        <path d="M18 28 Q60 -6 102 28" fill="none" stroke="#9a6a35" stroke-width="5" stroke-linecap="round"/>
-        <path d="M10 28 H110 L100 64 Q60 70 20 64Z" fill="#c8924e" stroke="#9a6a35" stroke-width="3"/>
-        <path d="M22 36 H98 M24 46 H96 M27 56 H93" stroke="#9a6a35" stroke-width="2" opacity=".7"/>
-      </svg>
-      <div>
-        <h2>Erntekorb</h2>
-        <div id="basketList" class="basket-list"></div>
-        <div id="compost" class="compost"></div>
+  <main id="gameView" class="meadow">
+    <aside class="side">
+      <div class="stand-wrap">
+      <div class="stand-sign"><span>Samenstand</span></div>
+      <section class="stand" aria-label="Samenstand">
+        <div class="awning"></div>
+        <div class="stand-body">
+            <div class="packets" id="packets"></div>
+          <form id="taskForm" class="taskform" hidden>
+            <div class="tf-head"><label for="taskInput">Was steht auf der Packung?</label>
+              <button type="button" class="link" id="cancelSeed">Abbrechen</button></div>
+            <input id="taskInput" maxlength="120" placeholder="z. B. Wäsche aufhängen" autocomplete="off">
+            <p class="hint" id="plantHint">Schreibe die Aufgabe auf und klicke dann auf ein freies Feld im Acker.</p>
+          </form>
+        </div>
+        <div class="counter"></div>
+      </section>
       </div>
+
+    </aside>
+
+    <div class="mid">
+      <button class="sign" id="signBtn" aria-label="Anleitung lesen">
+      <span class="board"><b>Anleitung</b><i></i><i></i><i></i><small>antippen zum Lesen</small></span>
+      <span class="post"></span>
+    </button>
+      <section class="basket-box" aria-label="Erntekorb">
+        <svg viewBox="0 0 120 70" class="basket" aria-hidden="true">
+          <path d="M18 28 Q60 -6 102 28" fill="none" stroke="#9a6a35" stroke-width="5" stroke-linecap="round"/>
+          <path d="M10 28 H110 L100 64 Q60 70 20 64Z" fill="#c8924e" stroke="#7a4d23" stroke-width="3"/>
+          <path d="M22 36 H98 M24 46 H96 M27 56 H93" stroke="#7a4d23" stroke-width="2" opacity=".7"/>
+        </svg>
+        <div class="basket-sign">
+          <h2>Erntekorb</h2>
+          <div id="basketList" class="basket-list"></div>
+          <div id="compost" class="compost"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="field" aria-label="Acker">
+      <div class="beds" id="beds"></div>
     </section>
-  </aside>
-</main>
+  </main>
+</div>
+
+<dialog id="guideDialog" aria-labelledby="guideTitle">
+  <div class="guide">
+    <h2 id="guideTitle">Anleitung</h2>
+    <ol>
+      <li>Wähle am <b>Samenstand</b> eine Packung. Die Sorte bestimmt, wie viel Zeit du hast.</li>
+      <li>Schreibe deine <b>Aufgabe</b> auf die Packung.</li>
+      <li>Klicke ein <b>freies Feld im Acker</b> an, dort wird gepflanzt.</li>
+    </ol>
+    <h3>Wachstum</h3>
+    <p>Samen → Keimling → Pflanze → fast reif (bei 25 % / 50 % / 80 % der Zeit). In den letzten 15 % der Zeit, höchstens am letzten Tag, lässt die Pflanze die Blätter hängen.</p>
+    <h3>Ernten</h3>
+    <p>Rechtzeitig auf <b>Erledigt</b> klicken: Die Pflanze ist sofort reif und kommt mit <b>Ernten</b> in den Korb. Bist du zu spät, verwelkt sie. Dann hilft nur <b>Beet abräumen</b>, sie landet im Kompost.</p>
+    <h3>Sorten</h3>
+    <ul id="guideSeeds"></ul>
+    <p class="guide-note">Die Zeit läuft auch bei geschlossenem Browser weiter. Deine Pflanzen werden in diesem Browser gespeichert.</p>
+    <button class="btn" id="guideClose" type="button">Verstanden</button>
+  </div>
+</dialog>
 
 <dialog id="plantDialog">
   <form method="dialog" class="dlg">

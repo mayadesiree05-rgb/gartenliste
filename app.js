@@ -1,5 +1,5 @@
 "use strict";
-const BEDS = 6;
+const BEDS = 24; // Felder im Acker (6 × 4)
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -51,16 +51,21 @@ const fail = (e) => { console.error(e); banner("Das hat nicht geklappt: " + (e.m
 
 /* ---------- Samenstand ---------- */
 let selected = null; // seed_type
+function packetSVG(s) {
+  let zig = "M6 16";
+  for (let i = 0; i < 16; i++) zig += ` L${6 + i * 5.5 + 2.75} 6 L${6 + (i + 1) * 5.5} 16`;
+  return `<svg viewBox="0 0 100 130" class="pk" aria-hidden="true">
+    <path d="${zig} L94 124 L6 124Z" fill="#c9985c" stroke="#7a4d23" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M6 24 H94" stroke="#a87a42" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="11" y="31" width="78" height="88" rx="5" fill="#fff1cf" stroke="#a07a45" stroke-width="1.5"/>
+    <rect x="11" y="31" width="78" height="50" rx="5" fill="${s.pack}" opacity=".6"/>
+    <g transform="translate(23 32) scale(.54)">${s.draw(4)}</g>
+    <text x="50" y="98" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3b2a1a">${s.name}</text>
+    <text x="50" y="111" text-anchor="middle" font-size="10" fill="#6b5a45">${s.label}</text>
+  </svg>`;
+}
 function renderPackets() {
-  $("packets").innerHTML = SEED_ORDER.map((k) => {
-    const s = SEEDS[k];
-    return `<button class="packet ${selected === k ? "sel" : ""}" data-seed="${k}" aria-pressed="${selected === k}">
-      <svg viewBox="0 0 100 130" class="pk"><path d="M10 8 H90 V122 H10Z" fill="#fffaf0" stroke="#b79a6a" stroke-width="3"/>
-      <path d="M10 8 L18 16 L26 8 L34 16 L42 8 L50 16 L58 8 L66 16 L74 8 L82 16 L90 8Z" fill="${s.pack}" stroke="#b79a6a" stroke-width="2"/>
-      <rect x="18" y="24" width="64" height="58" rx="6" fill="${s.pack}" opacity=".55"/>
-      <g transform="translate(18 20) scale(.64)">${s.draw(4)}</g></svg>
-      <b>${s.name}</b><small>${s.label}</small></button>`;
-  }).join("");
+  $("packets").innerHTML = SEED_ORDER.map((k) => `<button class="packet ${selected === k ? "sel" : ""}" data-seed="${k}" aria-pressed="${selected === k}" aria-label="${SEEDS[k].name}, ${SEEDS[k].label}">${packetSVG(SEEDS[k])}</button>`).join("");
 }
 $("packets").addEventListener("click", (e) => {
   const b = e.target.closest(".packet"); if (!b) return;
@@ -88,7 +93,7 @@ const plantAt = (n) => growing().find((p) => p.bed_number === n);
 
 function bedHTML(n) {
   const p = plantAt(n);
-  if (!p) return `<span class="bed-num">${n}</span>`;
+  if (!p) return "";
   const i = info(p, now());
   const cls = [i.status, i.warn ? "droop" : ""].join(" ");
   return `<div class="pwrap ${cls}">${plantSVG(p.seed_type, i.stage)}</div><span class="tag">${esc(p.task)}</span>`;
@@ -100,7 +105,7 @@ function bedKey(n) {
 }
 function buildBeds() {
   $("beds").innerHTML = Array.from({ length: BEDS }, (_, k) =>
-    `<button class="bed" data-bed="${k + 1}" aria-label="Beet ${k + 1}"></button>`).join("");
+    `<button class="bed" data-bed="${k + 1}" aria-label="Feld ${k + 1}"></button>`).join("");
   refreshBeds(true);
 }
 function refreshBeds(force) {
@@ -183,6 +188,13 @@ function renderBasket() {
     : `<span class="empty">Noch nichts geerntet.</span>`;
   $("compost").textContent = rotten ? `🍂 Kompost: ${rotten} verpasst` : "";
 }
+
+/* ---------- Anleitung (Holzschild) ---------- */
+const guide = $("guideDialog");
+$("guideSeeds").innerHTML = SEED_ORDER.map((k) => `<li><b>${SEEDS[k].name}</b>: ${SEEDS[k].label}</li>`).join("");
+$("signBtn").addEventListener("click", () => guide.showModal());
+$("guideClose").addEventListener("click", () => guide.close());
+guide.addEventListener("click", (e) => { if (e.target === guide) guide.close(); });
 
 /* ---------- Tick ---------- */
 function tick() {
