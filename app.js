@@ -1,7 +1,5 @@
 "use strict";
 const BEDS = 6;
-const cfg = window.GARDEN_CONFIG || {};
-const REMOTE = !!(cfg.SUPABASE_URL && cfg.SUPABASE_KEY && window.supabase);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -40,38 +38,9 @@ function fmt(ms) {
   return `${m} Min ${String(s).padStart(2, "0")} Sek`;
 }
 
-/* ---------- Speicher: Supabase oder lokal ---------- */
-let sb = null, user = null, plants = [];
-const cacheKey = () => (REMOTE ? "garden.cache." + (user && user.id) : "garden.local");
-const persist = () => lsSet(cacheKey(), plants);
-
-const store = {
-  async load() {
-    if (!REMOTE) return lsGet("garden.local", []);
-    const { data, error } = await sb.from("plants").select("*").is("harvested_at", null).order("planted_at");
-    if (error) throw error;
-    // Geerntetes für den Korb separat
-    const { data: done } = await sb.from("plants").select("*").not("harvested_at", "is", null);
-    return [...(data || []), ...(done || [])];
-  },
-  async insert(row) {
-    if (!REMOTE) { row.id = crypto.randomUUID(); row.user_id = "local"; return row; }
-    const { data, error } = await sb.from("plants").insert(row).select().single();
-    if (error) throw error;
-    return data;
-  },
-  async update(id, patch) {
-    if (!REMOTE) return patch;
-    const { data, error } = await sb.from("plants").update(patch).eq("id", id).select().single();
-    if (error) throw error;
-    return data;
-  },
-  async remove(id) {
-    if (!REMOTE) return;
-    const { error } = await sb.from("plants").delete().eq("id", id);
-    if (error) throw error;
-  }
-};
+/* ---------- Speicher: lokal im Browser ---------- */
+let plants = [];
+const persist = () => lsSet("garden.local", plants);
 
 /* ---------- Banner / Fehler ---------- */
 function banner(msg, kind = "info") {
@@ -153,8 +122,8 @@ $("beds").addEventListener("click", async (e) => {
   try {
     const t = now();
     const row = { seed_type: selected, task, bed_number: n, planted_at: new Date(t).toISOString(), due_at: new Date(t + SEEDS[selected].ms).toISOString(), completed_at: null, harvested_at: null };
-    if (REMOTE) row.user_id = user.id;
-    plants.push(await store.insert(row));
+    row.id = crypto.randomUUID();
+    plants.push(row);
     persist(); cancelSeed(); refreshBeds(); renderBasket();
   } catch (err) { fail(err); }
 });
@@ -188,9 +157,9 @@ $("dlgMain").addEventListener("click", async () => {
     if (act === "growing") {
       // Sicherheitscheck: inzwischen abgelaufen?
       if (info(p, now()).status !== "growing") return updateDialog(true);
-      Object.assign(p, await store.update(p.id, { completed_at: t }));
+      p.completed_at = t;
     } else {
-      Object.assign(p, await store.update(p.id, { harvested_at: t }));
+      p.harvested_at = t;
       dlg.close();
     }
     persist(); refreshBeds(); renderBasket(); if (dlg.open) updateDialog(true);
@@ -199,7 +168,6 @@ $("dlgMain").addEventListener("click", async () => {
 $("dlgRemove").addEventListener("click", async () => {
   if (!confirm("Diese Pflanze wirklich ausreißen? Die Aufgabe wird gelöscht.")) return;
   try {
-    await store.remove(openId);
     plants = plants.filter((x) => x.id !== openId);
     persist(); dlg.close(); refreshBeds(); renderBasket();
   } catch (err) { fail(err); }
@@ -218,7 +186,6 @@ function renderBasket() {
 
 /* ---------- Tick ---------- */
 function tick() {
-  if ($("gameView").hidden) return;
   refreshBeds(); if (dlg.open) updateDialog(false);
 }
 setInterval(tick, 1000);
@@ -232,44 +199,7 @@ function syncTestUI() {
 $("testMode").addEventListener("change", (e) => { setTest(e.target.checked, +$("testFactor").value); syncTestUI(); refreshBeds(true); });
 $("testFactor").addEventListener("change", (e) => { setTest(true, +e.target.value); refreshBeds(true); });
 
-/* ---------- Start / Login ---------- */
-function showGame() {
-  $("loginView").hidden = true; $("gameView").hidden = false;
-  renderPackets(); buildBeds(); renderBasket(); syncTestUI();
-}
-async function loadAndShow() {
-  plants = lsGet(cacheKey(), []);       // sofort aus dem Cache zeigen
-  showGame();
-  try { plants = await store.load(); persist(); refreshBeds(true); renderBasket(); }
-  catch (e) { banner("Offline oder Fehler – zeige den zuletzt gespeicherten Stand.", "err"); console.error(e); }
-}
-function showLogin() { $("gameView").hidden = true; $("loginView").hidden = false; $("userBox").hidden = true; }
-
-async function init() {
-  syncTestUI();
-  if (!REMOTE) {
-    banner("Lokal-Modus: Supabase ist noch nicht in config.js eingetragen. Die Daten bleiben nur in diesem Browser.", "info");
-    return loadAndShow();
-  }
-  sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY);
-  sb.auth.onAuthStateChange((ev, session) => {
-    if (ev === "SIGNED_OUT") { user = null; plants = []; showLogin(); }
-    else if (session && (!user || user.id !== session.user.id)) {
-      user = session.user; $("userMail").textContent = user.email; $("userBox").hidden = false;
-      setTimeout(loadAndShow, 0); // nicht im Auth-Callback awaiten
-    }
-  });
-  const { data } = await sb.auth.getSession();
-  if (!data.session) showLogin();
-}
-$("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const msg = $("loginMsg"); msg.textContent = "Sende …";
-  const { error } = await sb.auth.signInWithOtp({
-    email: $("loginEmail").value.trim(),
-    options: { emailRedirectTo: location.origin + location.pathname }
-  });
-  msg.textContent = error ? "Fehler: " + error.message : "Link gesendet! Schau in dein Postfach und klicke auf den Link.";
-});
-$("logoutBtn").addEventListener("click", () => sb.auth.signOut());
-init();
+/* ---------- Start ---------- */
+plants = lsGet("garden.local", []);
+syncTestUI();
+renderPackets(); buildBeds(); renderBasket();

@@ -19,7 +19,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .banner.err { background: #f8d7d3; }
 body.testing .top { background: #6a5acd; box-shadow: 0 2px 0 #4b3fa0; }
 
-.login { display: grid; place-items: center; padding: 40px 16px; }
 .card { background: var(--paper); border-radius: 16px; padding: 24px; max-width: 380px; width: 100%; box-shadow: 0 6px 0 rgba(0,0,0,.1); display: grid; gap: 12px; }
 .card input, .taskform input { font: inherit; padding: 10px 12px; border: 2px solid var(--wood); border-radius: 10px; background: #fff; width: 100%; }
 .msg { min-height: 1.2em; margin: 0; font-size: .9rem; }

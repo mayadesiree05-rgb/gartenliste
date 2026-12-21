@@ -18,24 +18,12 @@
       <option value="600" selected>×600</option>
       <option value="6000">×6000</option>
     </select>
-    <span id="userBox" hidden><span id="userMail"></span> <button id="logoutBtn" class="link">Abmelden</button></span>
   </div>
 </header>
 <div id="banner" class="banner" hidden></div>
 
-<!-- Login -->
-<main id="loginView" class="login" hidden>
-  <form id="loginForm" class="card">
-    <h2>Willkommen im Garten</h2>
-    <p>Gib deine E-Mail-Adresse ein. Du bekommst einen Link zum Anmelden, ein Passwort brauchst du nicht.</p>
-    <input type="email" id="loginEmail" placeholder="du@beispiel.de" required autocomplete="email">
-    <button class="btn" type="submit">Anmelde-Link senden</button>
-    <p id="loginMsg" class="msg" role="status"></p>
-  </form>
-</main>
-
 <!-- Spiel -->
-<main id="gameView" class="game" hidden>
+<main id="gameView" class="game">
   <section class="field" aria-label="Acker">
     <div class="sun"></div>
     <div class="cloud c1"></div><div class="cloud c2"></div>
@@ -88,8 +76,6 @@
   </form>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script>
 <script src="seeds.js"></script>
 <script src="app.js"></script>
 </body>
