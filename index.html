@@ -91,6 +91,19 @@
     </section>
   </main>
   <div class="sky-fliers" id="fliers" aria-hidden="true"></div>
+  <button class="ladybug" id="ladybugBtn" aria-label="Bugs und Feedback senden" title="Bugs und Feedback">
+    <svg class="lb-body" viewBox="0 0 40 34" aria-hidden="true">
+      <g class="lb-legs" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round">
+        <path d="M12 24 L8 31 M20 25 L20 32 M28 24 L32 31"/>
+      </g>
+      <circle cx="33" cy="17" r="5.5" fill="#2b2b2b"/>
+      <path d="M32 12 L36 6 M35 14 L39 10" stroke="#2b2b2b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M3 24 A15 15 0 0 1 30 12 L30 24 Z" fill="#e53935" stroke="#7f1d1d" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M17 9.5 V24" stroke="#7f1d1d" stroke-width="1.5"/>
+      <circle cx="11" cy="17" r="2.2" fill="#2b2b2b"/><circle cx="23" cy="16" r="2.2" fill="#2b2b2b"/><circle cx="14" cy="9" r="1.6" fill="#2b2b2b"/>
+      <circle cx="34.5" cy="15.5" r="1.3" fill="#fff"/>
+    </svg>
+  </button>
 </div>
 
 <dialog id="basketDialog" aria-labelledby="basketTitle">
@@ -124,6 +137,20 @@
   </div>
 </dialog>
 
+<dialog id="feedbackDialog" aria-labelledby="fbTitle">
+  <form class="guide" id="feedbackForm">
+    <h2 id="fbTitle">Bugs und Feedback</h2>
+    <p>Etwas kaputt, eine Idee oder ein Lob? Schreib es einfach auf.</p>
+    <label for="fbText" class="sr-only">Deine Nachricht</label>
+    <textarea id="fbText" maxlength="1000" rows="5" required placeholder="Deine Nachricht …"></textarea>
+    <input type="text" id="fbHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+    <p class="fb-count"><span id="fbCount">0</span> / 1000 · Browser und Fenstergröße werden mitgeschickt.</p>
+    <p class="fb-status" id="fbStatus" role="status" hidden></p>
+    <button class="btn" id="fbSend" type="submit">Absenden</button>
+    <button class="link" id="fbClose" type="button">Schließen</button>
+  </form>
+</dialog>
+
 <dialog id="plantDialog">
   <form method="dialog" class="dlg">
     <div id="dlgPic" class="dlg-pic"></div>
@@ -138,6 +165,7 @@
   </form>
 </dialog>
 
+<script src="config.js"></script>
 <script src="seeds.js"></script>
 <script src="app.js"></script>
 </body>

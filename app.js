@@ -289,6 +289,33 @@ function tick() {
 setInterval(tick, 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 
+/* ---------- Bugs und Feedback (Supabase) ---------- */
+const fbDlg = $("feedbackDialog"), fbText = $("fbText"), fbStatus = $("fbStatus");
+function fbMsg(t, err) { fbStatus.textContent = t; fbStatus.classList.toggle("err", !!err); fbStatus.hidden = !t; }
+$("ladybugBtn").addEventListener("click", () => { fbMsg(""); fbDlg.showModal(); fbText.focus(); });
+$("fbClose").addEventListener("click", () => fbDlg.close());
+fbDlg.addEventListener("click", (e) => { if (e.target === fbDlg) fbDlg.close(); });
+fbText.addEventListener("input", () => { $("fbCount").textContent = fbText.value.length; });
+$("feedbackForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const message = fbText.value.trim();
+  if (!message || $("fbHp").value) return; // leer oder Spam-Bot
+  if (!window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) return fbMsg("Das Formular ist noch nicht eingerichtet.", true);
+  const btn = $("fbSend"); btn.disabled = true; fbMsg("Wird gesendet …");
+  try {
+    const r = await fetch(window.SUPABASE_URL + "/rest/v1/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: window.SUPABASE_ANON_KEY, Prefer: "return=minimal" },
+      body: JSON.stringify({ message, user_agent: navigator.userAgent, viewport: innerWidth + "x" + innerHeight }),
+    });
+    if (!r.ok) throw new Error(r.status);
+    fbText.value = ""; $("fbCount").textContent = "0";
+    fbMsg("Danke! Der Marienkäfer bringt's weiter 🐞");
+    setTimeout(() => { if (fbDlg.open) fbDlg.close(); }, 1800);
+  } catch { fbMsg("Das hat leider nicht geklappt. Dein Text bleibt stehen, versuch es gleich nochmal.", true); }
+  finally { btn.disabled = false; }
+});
+
 /* ---------- Testmodus ---------- */
 function syncTestUI() {
   $("testMode").checked = clock.test; $("testFactor").hidden = !clock.test; $("testFactor").value = String(clock.factor);
