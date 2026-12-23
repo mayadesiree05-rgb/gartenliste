@@ -128,16 +128,23 @@ body.planting .bed.free { cursor: copy; animation: pulse 1.1s infinite; box-shad
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
 /* Holzschild */
-.mid { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 40px; min-width: 0; }
-.sign { display: grid; justify-items: center; align-self: center; background: none; border: 0; padding: 0; transition: transform .2s; }
-.sign:hover, .sign:focus-visible { transform: rotate(-3deg) scale(1.06); }
-.sign .board { display: grid; gap: 5px; justify-items: center; width: 96px; padding: 10px 8px 8px; border-radius: 6px; background: repeating-linear-gradient(0deg, #c8924e 0 9px, #b98650 9px 11px);
-  border: 3px solid var(--wood-d); box-shadow: 0 4px 0 #0003; color: #3b2a1a; text-align: center; }
-.sign .board b { font-size: .8rem; }
-.sign .board i { display: block; width: 70%; height: 3px; border-radius: 2px; background: #5e3b1a88; }
-.sign .board i:nth-of-type(2) { width: 55%; }
-.sign .board small { font-size: .6rem; line-height: 1.1; color: #4a321a; }
-.sign .post { width: 14px; height: 70px; background: linear-gradient(90deg, #9a6a35, #7a4d23); box-shadow: 0 4px 0 #0003; border-radius: 0 0 3px 3px; }
+.mid { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 90px; min-width: 0; }
+/* Anleitung: Holzschild baumelt am oberen Rand und schwingt, bis es zum ersten Mal geöffnet wurde. Danach versteckt es sich oben, nur eine Ecke bleibt sichtbar. */
+.hang-sign { --stow: -128px; position: absolute; top: 0; left: 50%; translate: -50% 0; z-index: 4; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; transform-origin: 50% 0; transition: rotate .5s ease, translate .5s ease; }
+.hang-sign:hover, .hang-sign:focus-visible { rotate: 4deg; }
+.hang-sign .ropes { display: flex; justify-content: space-between; width: 130px; height: 30px; }
+.hang-sign .ropes i { width: 3px; height: 100%; background: repeating-linear-gradient(0deg, #c9a46a 0 4px, #8a6a3a 4px 6px); }
+.hang-sign .sign-board { display: block; width: 188px; aspect-ratio: 16 / 9; padding: 9px 11px; border: 3px solid var(--wood-d); border-radius: 6px; box-shadow: 0 5px 0 #0003;
+  background: repeating-linear-gradient(0deg, #c8924e 0 9px, #b98650 9px 11px); }
+.hang-sign .paper { position: relative; display: grid; place-items: center; width: 100%; height: 100%; background: #fff; border-radius: 2px; box-shadow: 0 2px 0 #0003, inset 0 0 0 1px #e6e0d2; transform: rotate(-1.5deg); }
+.hang-sign .paper b { font-size: 1.4rem; letter-spacing: .02em; color: #3b2a1a; padding-top: 4px; }
+.hang-sign .nail { position: absolute; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d9dde0, #6d747a); box-shadow: 0 1px 0 #0005; }
+.hang-sign .nail.l { left: 4px; } .hang-sign .nail.r { right: 4px; }
+.hang-sign.swing { animation: sign-swing 1.5s ease-in-out infinite; }
+@keyframes sign-swing { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+.hang-sign.stowed { rotate: -14deg; translate: -50% var(--stow); }
+.hang-sign.stowed:hover, .hang-sign.stowed:focus-visible { rotate: -10deg; translate: -50% calc(var(--stow) + 22px); }
+@media (max-width: 700px) { .hang-sign { top: 54px; scale: .8; } .hang-sign.stowed { top: 0; } }
 
 /* Erntekorb zum Anklicken mit Zettelchen */
 .basket-btn { position: relative; width: 150px; padding: 0; border: 0; background: none; transform-origin: 50% 100%; }

@@ -214,7 +214,14 @@ bdlg.addEventListener("click", (e) => { if (e.target === bdlg) bdlg.close(); });
 /* ---------- Anleitung (Holzschild) ---------- */
 const guide = $("guideDialog");
 $("guideSeeds").innerHTML = SEED_ORDER.map((k) => `<li><b>${SEEDS[k].name}</b>: ${SEEDS[k].label}</li>`).join("");
-$("signBtn").addEventListener("click", () => guide.showModal());
+// Das Schild baumelt auffällig, bis die Anleitung zum ersten Mal geöffnet wurde, danach versteckt es sich oben.
+const syncGuideHint = () => {
+  const seen = lsGet("garden.guideSeen", false);
+  $("signBtn").classList.toggle("swing", !seen);   // auffällig baumeln, solange ungelesen
+  $("signBtn").classList.toggle("stowed", seen);   // danach nach oben aus dem Bild geschoben, nur eine Ecke bleibt sichtbar
+};
+$("signBtn").addEventListener("click", () => { lsSet("garden.guideSeen", true); syncGuideHint(); guide.showModal(); });
+syncGuideHint();
 $("guideClose").addEventListener("click", () => guide.close());
 guide.addEventListener("click", (e) => { if (e.target === guide) guide.close(); });
 

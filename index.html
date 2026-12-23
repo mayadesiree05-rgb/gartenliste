@@ -23,8 +23,8 @@
         <circle cx="43" cy="46" r="1.1" fill="#f1c24a"/>
       </symbol></defs></svg>
     <div class="village">
-      <svg class="house" viewBox="0 0 60 56" style="left:26%;bottom:44px;height:44px;--wall:#ead5a8;--roof:#7a4a2a"><use href="#house"/></svg>
-      <svg class="house flip" viewBox="0 0 60 56" style="left:57%;bottom:41px;height:47px;--wall:#f6e6c4;--roof:#8a5a2e"><use href="#house"/></svg>
+      <svg class="house" viewBox="0 0 60 56" style="left:26%;margin-left:-5px;bottom:44px;height:44px;--wall:#ead5a8;--roof:#7a4a2a"><use href="#house"/></svg>
+      <svg class="house flip" viewBox="0 0 60 56" style="left:57%;margin-left:3px;bottom:41px;height:47px;--wall:#f6e6c4;--roof:#8a5a2e"><use href="#house"/></svg>
     </div>
   </div>
 
@@ -44,6 +44,13 @@
       </select>
     </div>
   </header>
+  <button class="hang-sign swing" id="signBtn" aria-label="Anleitung lesen" title="Anleitung lesen">
+    <span class="ropes" aria-hidden="true"><i></i><i></i></span>
+    <span class="sign-board">
+      <span class="paper"><i class="nail l"></i><i class="nail r"></i><b>Anleitung</b></span>
+    </span>
+  </button>
+
   <div id="banner" class="banner" hidden></div>
 
   <main id="gameView" class="meadow">
@@ -68,10 +75,6 @@
     </aside>
 
     <div class="mid">
-      <button class="sign" id="signBtn" aria-label="Anleitung lesen">
-      <span class="board"><b>Anleitung</b><i></i><i></i><i></i><small>antippen zum Lesen</small></span>
-      <span class="post"></span>
-    </button>
       <button class="basket-btn" id="basketBtn" aria-label="Erntekorb öffnen: erledigte Aufgaben ansehen">
         <svg viewBox="0 0 120 70" class="basket" aria-hidden="true">
           <path d="M18 28 Q60 -6 102 28" fill="none" stroke="#9a6a35" stroke-width="5" stroke-linecap="round"/>
