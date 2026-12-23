@@ -65,7 +65,11 @@ function packetSVG(s) {
   </svg>`;
 }
 function renderPackets() {
-  $("packets").innerHTML = SEED_ORDER.map((k) => `<button class="packet ${selected === k ? "sel" : ""}" data-seed="${k}" aria-pressed="${selected === k}" aria-label="${SEEDS[k].name}, ${SEEDS[k].label}">${packetSVG(SEEDS[k])}</button>`).join("");
+  const pk = (k) => `<button class="packet ${selected === k ? "sel" : ""}" data-seed="${k}" aria-pressed="${selected === k}" aria-label="${SEEDS[k].name}, ${SEEDS[k].label}">${packetSVG(SEEDS[k])}</button>`;
+  let html = "";
+  for (let i = 0; i < SEED_ORDER.length; i += 3) // je 3 Päckchen pro Regalbrett
+    html += `<div class="shelf"><div class="row">${SEED_ORDER.slice(i, i + 3).map(pk).join("")}</div><div class="plank"></div></div>`;
+  $("packets").innerHTML = html;
 }
 $("packets").addEventListener("click", (e) => {
   const b = e.target.closest(".packet"); if (!b) return;

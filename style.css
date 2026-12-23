@@ -40,7 +40,7 @@ body.testing .top h1 { background: #6a5acd; box-shadow: 0 3px 0 #4b3fa0; }
 .banner.err { background: #f8d7d3; }
 
 /* Wiese unterhalb des Horizonts: Stand | Holzschild | Acker – alles in einem Fenster */
-.meadow { position: absolute; z-index: 1; inset: calc(var(--horizon) + 18px) 24px 18px; display: grid; grid-template-columns: 390px 128px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 20px; }
+.meadow { position: absolute; z-index: 1; inset: calc(var(--horizon) + 18px) 24px 18px; display: grid; grid-template-columns: 436px 128px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 20px; }
 @media (max-width: 1000px), (max-height: 520px) {
   .scene { height: auto; min-height: 100dvh; }
   .meadow { position: relative; inset: auto; padding: calc(var(--horizon) + 18px) 14px 24px; grid-template-columns: minmax(0, 1fr) 96px; grid-template-rows: auto; }
@@ -80,23 +80,38 @@ body.planting .bed.free { cursor: copy; animation: pulse 1.1s infinite; box-shad
 .withered .hd { transform: rotate(40deg); }
 
 /* Stand */
-.side { display: flex; flex-direction: column; gap: 14px; align-self: start; min-height: 0; }
-.stand { background: #f3e3c0; border-radius: 14px 14px 10px 10px; box-shadow: 0 8px 0 rgba(0,0,0,.16); overflow: hidden; }
-.awning { height: 34px; background: repeating-linear-gradient(90deg, #d9534f 0 26px, #fff8e8 26px 52px); position: relative; }
+.side { display: flex; flex-direction: column; gap: 14px; align-self: start; min-height: 0; padding: 0 16px; }
+.stand { position: relative; }
+:root { --w1: #ecc98f; --w2: #dcae6c; --w3: #b98a4c; }
+.awning { position: relative; z-index: 1; height: 34px; margin: 0 4px; background: repeating-linear-gradient(90deg, #d9534f 0 26px, #fff8e8 26px 52px); box-shadow: 0 -8px 0 -2px var(--w2), 0 -8px 0 -2px var(--w2); }
 .awning::after { content: ""; position: absolute; left: 0; right: 0; bottom: -13px; height: 14px;
   background: radial-gradient(circle at 13px 0, #d9534f 12.5px, transparent 13.5px) 0 0 / 52px 14px repeat-x, radial-gradient(circle at 39px 0, #fff8e8 12.5px, transparent 13.5px) 0 0 / 52px 14px repeat-x; }
-.stand-body { padding: 18px 12px 8px; }
-.packets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 4px; justify-items: center; }
+.awning::before { content: ""; position: absolute; left: -14px; right: -14px; top: -10px; height: 10px; border-radius: 5px; background: linear-gradient(var(--w1), var(--w2)); box-shadow: 0 2px 0 var(--w3); }
+.knob { position: absolute; top: -17px; left: -24px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f7dfb0, var(--w2) 60%, var(--w3)); box-shadow: 0 2px 0 #0003; }
+.knob.r { left: auto; right: -24px; }
+/* Holzgestell: zwei Beine, Regalbretter dazwischen */
+.frame { position: relative; padding: 22px 26px 14px; }
+.leg { position: absolute; top: -2px; bottom: -8px; width: 18px; border-radius: 4px 4px 3px 3px; background: linear-gradient(90deg, var(--w1), var(--w2) 70%, var(--w3)); box-shadow: 0 3px 0 #0003; }
+.leg.l { left: 4px; transform: rotate(1.5deg); transform-origin: top; }
+.leg.r { right: 4px; transform: rotate(-1.5deg); transform-origin: top; }
+.shelf { position: relative; }
+.shelf + .shelf { margin-top: 8px; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; align-items: end; }
+.plank { height: 18px; margin: -2px -10px 0; border-radius: 3px; border-top: 5px solid #f6dcaa;
+  background: repeating-linear-gradient(90deg, transparent 0 46px, #0000001a 46px 47px), linear-gradient(var(--w2), var(--w3)); box-shadow: 0 4px 0 #0003; position: relative; }
+.plank::before, .plank::after { content: ""; position: absolute; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: #7a4d23; }
+.plank::before { left: 8px; } .plank::after { right: 8px; }
+.packets { display: block; }
 .packet { background: none; border: 0; padding: 2px; border-radius: 10px; transition: transform .15s; }
-.packet .pk { height: clamp(100px, 17.5vh, 156px); width: auto; display: block; filter: drop-shadow(0 3px 0 #0003); }
+.packet .pk { height: clamp(100px, 16.5vh, 150px); width: auto; display: block; filter: drop-shadow(0 3px 0 #0003); }
 .packet:hover { transform: translateY(-3px) rotate(-2deg); }
 .packet.sel { transform: translateY(-5px); background: #d9534f33; box-shadow: 0 0 0 3px var(--accent); }
-.taskform { margin-top: 10px; padding-top: 8px; border-top: 2px dashed var(--wood); display: grid; gap: 5px; }
+.taskform { margin-top: 10px; padding: 8px 10px; background: #fff4d6; border: 2px solid var(--w3); border-radius: 6px; box-shadow: 0 3px 0 #0003; display: grid; gap: 5px; }
 .tf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .taskform label { font-weight: bold; font-size: .9rem; }
 .tf-head .link { font-size: .8rem; }
 .hint { margin: 0; font-size: .8rem; color: #6b5a45; }
-.counter { height: 12px; background: linear-gradient(var(--wood), var(--wood-d)); }
+
 .stand-wrap { position: relative; }
 .stand-sign { position: relative; z-index: 2; width: 190px; margin: 0 auto -14px; padding: 6px 12px 7px; text-align: center; border-radius: 6px; border: 3px solid var(--wood-d);
   background: repeating-linear-gradient(0deg, #c8924e 0 9px, #b98650 9px 11px); box-shadow: 0 4px 0 #0003; color: #3b2a1a; font-weight: bold; font-size: 1.1rem; letter-spacing: .04em; text-shadow: 0 1px 0 #fff4; }
