@@ -64,7 +64,7 @@ body.planting .bed.free { cursor: copy; animation: pulse 1.1s infinite; box-shad
 .pwrap { position: absolute; inset: 0 0 24% 0; }
 .plant { width: 100%; height: 100%; display: block; overflow: visible; }
 /* Stecketikett: steckt schräg (leicht nach links geneigt) unter der Pflanze im Beet */
-.tag { position: absolute; left: 7%; bottom: 15px; width: 86%; padding: 3px 3px 4px; text-align: center; color: #3b2a1a; font-size: .66rem; line-height: 1.15;
+.tag { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 15px; width: fit-content; min-width: 30px; max-width: 90%; padding: 3px 5px 4px; text-align: center; color: #3b2a1a; font-size: .66rem; line-height: 1.15;
   background: linear-gradient(#f7e8c4, #ebd39b); border: 1.5px solid #a87a42; border-radius: 3px; box-shadow: 1px 2px 0 #0005;
   transform: rotate(-9deg); transform-origin: 50% 100%; pointer-events: none; }
 .tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 7px; height: 16px; margin: 1px 0 0 -3.5px; background: linear-gradient(90deg, #dcb676, #a87a42);
@@ -143,9 +143,9 @@ body.planting .bed.free { cursor: copy; animation: pulse 1.1s infinite; box-shad
 .basket-btn { position: relative; width: 150px; padding: 0; border: 0; background: none; transform-origin: 50% 100%; }
 .basket-btn .basket { width: 100%; display: block; filter: drop-shadow(0 4px 0 #0003); transition: transform .2s; transform-origin: 50% 100%; }
 .basket-btn:hover .basket, .basket-btn:focus-visible .basket { transform: scale(1.06); }
-.tag-note { position: absolute; left: 46.5%; top: 22%; width: 52%; transform-origin: 50% 0; pointer-events: none; }
-.tag-note .string { display: block; width: 2px; height: 14px; margin: 0 0 0 6px; background: #6b4a2a; }
-.tag-note .note { display: block; margin-top: -1px; padding: 3px 4px; text-align: center; line-height: 1.15; background: #fff4d6; border: 1.5px solid #c8a46a; border-radius: 3px; box-shadow: 0 2px 0 #0003; }
+.tag-note { position: absolute; left: 46.5%; top: 22%; transform-origin: 0 0; pointer-events: none; }
+.tag-note .string { display: block; width: 2px; height: 14px; margin: 0; background: #6b4a2a; }
+.tag-note .note { display: block; width: max-content; margin-top: -1px; padding: 3px 6px; text-align: center; line-height: 1.15; background: #fff4d6; border: 1.5px solid #c8a46a; border-radius: 3px; box-shadow: 0 2px 0 #0003; transform-origin: 0 0; transform: rotate(9deg); }
 .tag-note .note b { display: block; font-size: .75rem; }
 .tag-note small { display: block; font-size: .62rem; color: #7b6a55; }
 .swing .tag-note { animation: tag-swing 1.2s ease-in-out infinite; }
