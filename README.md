@@ -25,3 +25,10 @@ python -m http.server 8000
 ## Testmodus
 
 Schalter oben rechts, Faktor ×60 / ×600 / ×6000 (bei ×600 reift ein Radieschen in 3 Sekunden). Im Testmodus werden *virtuelle* Zeitstempel gespeichert; nach dem Ausschalten liegen solche Pflanzen "in der Zukunft". Zum Aufräumen am besten "Ausreißen".
+
+## Serie des Tages
+
+Jede rechtzeitig erledigte Aufgabe zählt für die Serie, eine verpasste (verwelkte) Aufgabe setzt sie auf 0. Gezählt wird nur der aktuelle Tag, um Mitternacht beginnt die Serie neu.
+- ab 3 Aufgaben: 7 Blumen wachsen unten links
+- ab 6 Aufgaben: 4 Schmetterlinge fliegen um die Blumen
+- ab 10 Aufgaben: 2 Bienen kommen dazu

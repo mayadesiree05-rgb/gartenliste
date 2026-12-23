@@ -174,3 +174,22 @@ dialog::backdrop { background: #2a1d1088; }
   .side { gap: 10px; }
 }
 @media (max-height: 720px) and (min-width: 1001px) { .packet .pk { height: 90px; } }
+
+/* ---------- Serie des Tages: Blumen, Schmetterlinge, Bienen (unten links) ---------- */
+.streak { font-weight: bold; white-space: nowrap; }
+.corner { position: absolute; left: 40px; bottom: 8px; width: min(404px, calc(100vw - 80px)); height: 200px; pointer-events: none; }
+.corner.back { z-index: 1; }
+.corner.fly { z-index: 2; }
+.flowers { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6px; }
+.fl { display: block; transform: scale(0); transform-origin: 50% 100%; transition: transform .5s ease-in; }
+.lv1 .fl { transform: scale(1); transition: transform 1.1s cubic-bezier(.3, 1.5, .5, 1) var(--d, 0s); }
+.fl svg { display: block; width: 36px; transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+.crit { position: absolute; opacity: 0; transition: opacity .8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
+.lv2 .bf, .lv3 .bee { opacity: 1; animation-play-state: running; }
+.crit .wings { transform-box: fill-box; transform-origin: center; animation: flap .35s ease-in-out infinite alternate; }
+.bee .wings { animation-duration: .1s; }
+@keyframes flap { to { transform: scaleX(.25); } }
+@keyframes wa { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(110px, -40px); } 50% { transform: translate(200px, 20px); } 75% { transform: translate(80px, 45px); } }
+@keyframes wb { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-90px, -35px); } 66% { transform: translate(50px, -55px); } }
+@keyframes wc { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(60px, -35px); } 40% { transform: translate(150px, 5px); } 60% { transform: translate(210px, -30px); } 80% { transform: translate(90px, 25px); } }

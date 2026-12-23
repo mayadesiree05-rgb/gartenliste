@@ -166,12 +166,12 @@ $("dlgMain").addEventListener("click", async () => {
     if (act === "growing") {
       // Sicherheitscheck: inzwischen abgelaufen?
       if (info(p, now()).status !== "growing") return updateDialog(true);
-      p.completed_at = t;
+      p.completed_at = t; logEvent(true);
     } else {
       p.harvested_at = t;
       dlg.close();
     }
-    persist(); refreshBeds(); renderBasket(); if (dlg.open) updateDialog(true);
+    persist(); refreshBeds(); renderBasket(); updateReward(); if (dlg.open) updateDialog(true);
   } catch (err) { fail(err); }
 });
 $("dlgRemove").addEventListener("click", async () => {
@@ -200,9 +200,66 @@ $("signBtn").addEventListener("click", () => guide.showModal());
 $("guideClose").addEventListener("click", () => guide.close());
 guide.addEventListener("click", (e) => { if (e.target === guide) guide.close(); });
 
+/* ---------- Serie des Tages: Blumen, Schmetterlinge, Bienen ---------- */
+// Jede rechtzeitig erledigte Aufgabe zählt +1, eine verpasste Aufgabe setzt die Serie auf 0.
+// Gezählt wird nur, was heute (ab Mitternacht) passiert ist – so beginnt jeden Tag alles neu.
+let events = lsGet("garden.events", []); // { t: Zeitstempel, ok: geschafft? }
+function dayBounds() { const d = new Date(now()); d.setHours(0, 0, 0, 0); return [+d, +d + DAY]; }
+function logEvent(ok, t = now()) {
+  events.push({ t, ok });
+  const keep = dayBounds()[0] - DAY; // nur die letzten Tage aufheben
+  events = events.filter((e) => e.t >= keep);
+  lsSet("garden.events", events);
+}
+function detectMisses() { // Pflanzen, deren Frist abgelaufen ist, ohne erledigt zu sein
+  let changed = false;
+  plants.forEach((p) => {
+    if (!p.completed_at && !p.missed && now() >= +new Date(p.due_at)) { p.missed = true; logEvent(false, +new Date(p.due_at)); changed = true; }
+  });
+  if (changed) persist();
+}
+function streakToday() {
+  const [a, b] = dayBounds(), t = now();
+  return events.filter((e) => e.t >= a && e.t < b && e.t <= t).sort((x, y) => x.t - y.t).reduce((n, e) => (e.ok ? n + 1 : 0), 0);
+}
+
+const FLOWERS = [["#ff6b8a", 78], ["#ffd23a", 96], ["#ffffff", 70], ["#b388ff", 104], ["#ff9f43", 84], ["#ff6b8a", 92], ["#4fc3f7", 72]];
+function flowerSVG(col, h) {
+  const petals = Array.from({ length: 7 }, (_, i) => `<ellipse cx="20" cy="21" rx="5.5" ry="9" transform="rotate(${i * 360 / 7} 20 31)" fill="${col}" stroke="#0002" stroke-width=".6"/>`).join("");
+  return `<svg viewBox="0 0 40 100" style="height:${h}px" aria-hidden="true"><path d="M20 100 Q16 70 20 40" stroke="#3f8530" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+    `<ellipse cx="12" cy="80" rx="9" ry="3.6" transform="rotate(-35 12 80)" fill="#58a63f"/><ellipse cx="28" cy="66" rx="9" ry="3.6" transform="rotate(35 28 66)" fill="#58a63f"/>` +
+    `${petals}<circle cx="20" cy="31" r="5.5" fill="#ffb703" stroke="#b36b00" stroke-width="1"/></svg>`;
+}
+function butterflySVG(c1, c2) {
+  return `<svg viewBox="0 0 30 24" width="42" aria-hidden="true"><g class="wings"><path d="M15 12 C8 0 0 4 3 11 C5 16 11 15 15 12Z" fill="${c1}"/><path d="M15 12 C22 0 30 4 27 11 C25 16 19 15 15 12Z" fill="${c1}"/>` +
+    `<path d="M15 12 C9 14 5 22 10 22 C13 22 15 17 15 12Z" fill="${c2}"/><path d="M15 12 C21 14 25 22 20 22 C17 22 15 17 15 12Z" fill="${c2}"/></g>` +
+    `<path d="M15 6 V19" stroke="#3b2a1a" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+}
+function beeSVG() {
+  return `<svg viewBox="0 0 30 22" width="36" aria-hidden="true"><g class="wings"><ellipse cx="12" cy="6" rx="6" ry="4" fill="#d6f0ff" opacity=".9"/><ellipse cx="19" cy="6" rx="6" ry="4" fill="#d6f0ff" opacity=".9"/></g>` +
+    `<ellipse cx="15" cy="13" rx="9" ry="6" fill="#ffcc33" stroke="#3b2a1a" stroke-width="1"/><path d="M13 7.5 V18.5 M18 7.5 V18.5" stroke="#3b2a1a" stroke-width="2.4"/>` +
+    `<circle cx="6" cy="13" r="3.5" fill="#3b2a1a"/><path d="M24 13 l3 0" stroke="#3b2a1a" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+}
+function buildReward() {
+  $("flowers").innerHTML = FLOWERS.map(([c, h], i) => `<span class="fl" style="--d:${(i * 0.18).toFixed(2)}s">${flowerSVG(c, h)}</span>`).join("");
+  const bf = [["#ff8a5c", "#ffd36b", 20, 70, "wa", 11, -2], ["#7aa7ff", "#cfe0ff", 250, 90, "wb", 9, -5], ["#ff6bb5", "#ffc1e3", 150, 40, "wa", 13, -8], ["#ffd23a", "#fff1a8", 330, 60, "wb", 10, -1]];
+  const bee = [[60, 110, "wc", 6, -2], [280, 80, "wc", 7.5, -4]];
+  $("fliers").innerHTML =
+    bf.map(([c1, c2, x, y, p, d, dl]) => `<span class="crit bf" style="left:${x}px;top:${y}px;animation-name:${p};animation-duration:${d}s;animation-delay:${dl}s">${butterflySVG(c1, c2)}</span>`).join("") +
+    bee.map(([x, y, p, d, dl]) => `<span class="crit bee" style="left:${x}px;top:${y}px;animation-name:${p};animation-duration:${d}s;animation-delay:${dl}s">${beeSVG()}</span>`).join("");
+}
+function updateReward() {
+  detectMisses();
+  const n = streakToday(), scene = document.querySelector(".scene");
+  $("streak").textContent = `🌼 Serie heute: ${n}`;
+  scene.classList.toggle("lv1", n >= 3);   // 7 Blumen
+  scene.classList.toggle("lv2", n >= 6);   // + 4 Schmetterlinge
+  scene.classList.toggle("lv3", n >= 10);  // + 2 Bienen
+}
+
 /* ---------- Tick ---------- */
 function tick() {
-  refreshBeds(); if (dlg.open) updateDialog(false);
+  refreshBeds(); updateReward(); if (dlg.open) updateDialog(false);
 }
 setInterval(tick, 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
@@ -218,4 +275,4 @@ $("testFactor").addEventListener("change", (e) => { setTest(true, +e.target.valu
 /* ---------- Start ---------- */
 plants = lsGet("garden.local", []);
 syncTestUI();
-renderPackets(); buildBeds(); renderBasket();
+buildReward(); renderPackets(); buildBeds(); renderBasket(); updateReward();
