@@ -38,6 +38,25 @@ const SEEDS = {
     }
   },
 
+  lettuce: {
+    name: "Salatkopf", label: "1 Stunde", ms: HOUR, pack: "#d4efb0",
+    draw(s) {
+      const L1 = "#6bbf45", L2 = "#8fd05a", L3 = "#b4e47a", D = "#4f9e36";
+      if (s === 0) return seedDot;
+      if (s === 1) return `<path d="M50 72 V63" stroke="${C.stem}" stroke-width="2.2" stroke-linecap="round"/>` + leaf(50, 64, 11, 4, -55, L2) + leaf(50, 64, 11, 4, 55, L2);
+      if (s === 2) return leaf(50, 71, 19, 5.5, -68, L1) + leaf(50, 71, 19, 5.5, 68, L1) + leaf(50, 71, 17, 5, -32, L2) + leaf(50, 71, 17, 5, 32, L2) +
+        `<ellipse cx="50" cy="69" rx="5" ry="4" fill="${L3}"/>`;
+      if (s === 3) return leaf(50, 72, 28, 7, -70, D) + leaf(50, 72, 28, 7, 70, D) + leaf(50, 72, 27, 7, -38, L1) + leaf(50, 72, 27, 7, 38, L1) + leaf(50, 72, 22, 6, -12, L2) + leaf(50, 72, 22, 6, 12, L2) +
+        `<ellipse cx="50" cy="63" rx="9" ry="9" fill="${L3}"/>`;
+      // reif: dicker Salatkopf
+      return leaf(50, 80, 36, 9, -75, D) + leaf(50, 80, 36, 9, 75, D) +
+        `<path d="M44 84 h12 l-1.5 9 h-9z" fill="#efe2c0"/>` +
+        `<g class="hd" style="transform-origin:50px 84px"><ellipse cx="50" cy="62" rx="27" ry="23" fill="${L1}"/><ellipse cx="38" cy="60" rx="14" ry="18" fill="${L2}"/><ellipse cx="62" cy="60" rx="14" ry="18" fill="${L2}"/>` +
+        `<ellipse cx="50" cy="56" rx="14" ry="18" fill="${L3}"/><path d="M50 40 V74 M40 46 Q43 60 46 74 M60 46 Q57 60 54 74" stroke="${D}" stroke-width="1.2" fill="none" opacity=".55"/>` +
+        `<ellipse cx="41" cy="50" rx="3" ry="6" fill="#fff" opacity=".3"/></g>` + sparkle(20, 40) + sparkle(82, 44, .8);
+    }
+  },
+
   carrot: {
     name: "Karotte", label: "3 Stunden", ms: 3 * HOUR, pack: "#fbd3a0",
     draw(s) {
@@ -103,7 +122,7 @@ const SEEDS = {
     }
   }
 };
-const SEED_ORDER = ["radish", "carrot", "sunflower", "pumpkin", "apple"];
+const SEED_ORDER = ["radish", "lettuce", "carrot", "sunflower", "pumpkin", "apple"];
 
 function plantSVG(type, stage, cls = "") {
   return `<svg viewBox="0 0 100 100" class="plant ${cls}" aria-hidden="true">${SEEDS[type].draw(stage)}</svg>`;
