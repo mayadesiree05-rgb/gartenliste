@@ -12,6 +12,20 @@
     <div class="sun"></div>
     <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
     <div class="hills"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="house" viewBox="0 0 60 56">
+        <rect x="42" y="6" width="7" height="14" fill="var(--roof)" stroke="#5a3a1c" stroke-width="1.2"/>
+        <rect x="6" y="24" width="48" height="31" fill="var(--wall)" stroke="#b79b6a" stroke-width="1.5"/>
+        <path d="M1 26 L30 3 L59 26 Z" fill="var(--roof)" stroke="#5a3a1c" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="12" y="32" width="11" height="11" fill="#bfe3f5" stroke="#7a4d23" stroke-width="1.6"/>
+        <path d="M17.5 32 V43 M12 37.5 H23" stroke="#7a4d23" stroke-width="1.2"/>
+        <rect x="34" y="36" width="12" height="19" rx="1.5" fill="#7a4d23" stroke="#4e2f14" stroke-width="1.2"/>
+        <circle cx="43" cy="46" r="1.1" fill="#f1c24a"/>
+      </symbol></defs></svg>
+    <div class="village">
+      <svg class="house" viewBox="0 0 60 56" style="left:26%;bottom:44px;height:44px;--wall:#ead5a8;--roof:#7a4a2a"><use href="#house"/></svg>
+      <svg class="house flip" viewBox="0 0 60 56" style="left:57%;bottom:41px;height:47px;--wall:#f6e6c4;--roof:#8a5a2e"><use href="#house"/></svg>
+    </div>
   </div>
 
   <div class="corner back" aria-hidden="true"><div class="flowers" id="flowers"></div></div>
