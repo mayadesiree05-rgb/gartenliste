@@ -34,7 +34,7 @@
   <header class="top">
     <h1><img class="logo" src="favicon.svg" alt="" width="50" height="32"> Mein To-Do Garten</h1>
     <div class="top-right">
-      <span class="streak" id="streak" title="Aufgaben in Folge geschafft (heute). Ab 3 Blumen, ab 6 Schmetterlinge, ab 10 Bienen.">🌼 Serie heute: 0</span>
+      <span class="streak" id="streak" title="Aufgaben in Folge rechtzeitig geschafft (heute). Jede Aufgabe lässt eine Blume wachsen, ab 5 fliegen Schmetterlinge.">🌼 Streak heute: 0</span>
       <label class="test-toggle" title="Zeit läuft stark beschleunigt">
         <input type="checkbox" id="testMode"> Testmodus
       </label>
@@ -90,7 +90,7 @@
       <div class="beds" id="beds"></div>
     </section>
   </main>
-  <div class="corner fly" id="fliers" aria-hidden="true"></div>
+  <div class="sky-fliers" id="fliers" aria-hidden="true"></div>
 </div>
 
 <dialog id="basketDialog" aria-labelledby="basketTitle">
@@ -115,8 +115,8 @@
     <p>Samen → Keimling → Pflanze → fast reif (bei 25 % / 50 % / 80 % der Zeit). In den letzten 15 % der Zeit, höchstens am letzten Tag, lässt die Pflanze die Blätter hängen.</p>
     <h3>Ernten</h3>
     <p>Rechtzeitig auf <b>Erledigt</b> klicken: Die Pflanze ist sofort reif und kommt mit <b>Ernten</b> in den Korb. Bist du zu spät, verwelkt sie. Dann hilft nur <b>Beet abräumen</b>, sie landet im Kompost.</p>
-    <h3>Serie des Tages</h3>
-    <p>Schaffst du Aufgaben in Folge, wächst unten links ein kleiner Blumengarten: ab <b>3</b> Aufgaben sieben Blumen, ab <b>6</b> kommen vier Schmetterlinge dazu, ab <b>10</b> zwei Bienen. Verpasst du eine Aufgabe, ist alles wieder weg. Um Mitternacht beginnt die Serie jeden Tag neu.</p>
+    <h3>Streak des Tages</h3>
+    <p>Jede Aufgabe, die du rechtzeitig schaffst, verlängert deinen Streak: Mit jedem Streak-Punkt wächst unten links eine neue Blume, bis zu 15. Ab <b>5</b> flattern fünf Schmetterlinge über den Garten. Verpasst du eine Aufgabe, ist der Streak weg und mit ihm alle Blumen und Schmetterlinge. Um Mitternacht beginnt der Streak jeden Tag neu.</p>
     <h3>Erntekorb</h3>
     <p>Geerntete Pflanzen landen im Erntekorb. Klick auf den Korb, um deine erledigten Aufgaben zu sehen. Wenn etwas Neues drin ist, wackelt der Korb.</p>
     <p class="guide-note">Die Zeit läuft auch bei geschlossenem Browser weiter. Deine Pflanzen werden in diesem Browser gespeichert.</p>

@@ -26,9 +26,9 @@ python -m http.server 8000
 
 Schalter oben rechts, Faktor ×60 / ×600 / ×6000 (bei ×600 reift ein Radieschen in 3 Sekunden). Im Testmodus werden *virtuelle* Zeitstempel gespeichert; nach dem Ausschalten liegen solche Pflanzen "in der Zukunft". Zum Aufräumen am besten "Ausreißen".
 
-## Serie des Tages
+## Streak des Tages
 
-Jede rechtzeitig erledigte Aufgabe zählt für die Serie, eine verpasste (verwelkte) Aufgabe setzt sie auf 0. Gezählt wird nur der aktuelle Tag, um Mitternacht beginnt die Serie neu.
-- ab 3 Aufgaben: 7 Blumen wachsen unten links
-- ab 6 Aufgaben: 4 Schmetterlinge fliegen um die Blumen
-- ab 10 Aufgaben: 2 Bienen kommen dazu
+Jede rechtzeitig erledigte Aufgabe verlängert den Streak, eine verpasste (verwelkte) Aufgabe setzt ihn auf 0. Gezählt wird nur der aktuelle Tag, um Mitternacht beginnt der Streak neu.
+- jeder Streak-Punkt lässt unten links eine Blume wachsen, höchstens 15
+- ab 5 Streak-Punkten fliegen 5 Schmetterlinge über den Garten
+- bricht der Streak, verschwinden Blumen und Schmetterlinge
