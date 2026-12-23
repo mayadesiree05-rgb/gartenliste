@@ -58,18 +58,14 @@
       <span class="board"><b>Anleitung</b><i></i><i></i><i></i><small>antippen zum Lesen</small></span>
       <span class="post"></span>
     </button>
-      <section class="basket-box" aria-label="Erntekorb">
+      <button class="basket-btn" id="basketBtn" aria-label="Erntekorb öffnen: erledigte Aufgaben ansehen">
         <svg viewBox="0 0 120 70" class="basket" aria-hidden="true">
           <path d="M18 28 Q60 -6 102 28" fill="none" stroke="#9a6a35" stroke-width="5" stroke-linecap="round"/>
           <path d="M10 28 H110 L100 64 Q60 70 20 64Z" fill="#c8924e" stroke="#7a4d23" stroke-width="3"/>
           <path d="M22 36 H98 M24 46 H96 M27 56 H93" stroke="#7a4d23" stroke-width="2" opacity=".7"/>
         </svg>
-        <div class="basket-sign">
-          <h2>Erntekorb</h2>
-          <div id="basketList" class="basket-list"></div>
-          <div id="compost" class="compost"></div>
-        </div>
-      </section>
+        <span class="tag-note" aria-hidden="true"><i class="string"></i><span class="note"><b>Erntekorb</b><small id="basketCount"></small></span></span>
+      </button>
     </div>
 
     <section class="field" aria-label="Acker">
@@ -78,6 +74,16 @@
   </main>
   <div class="corner fly" id="fliers" aria-hidden="true"></div>
 </div>
+
+<dialog id="basketDialog" aria-labelledby="basketTitle">
+  <div class="guide">
+    <h2 id="basketTitle">Erntekorb</h2>
+    <div id="basketSummary" class="basket-list"></div>
+    <ul id="basketItems" class="done-list"></ul>
+    <p id="compost" class="compost"></p>
+    <button class="btn" id="basketClose" type="button">Schließen</button>
+  </div>
+</dialog>
 
 <dialog id="guideDialog" aria-labelledby="guideTitle">
   <div class="guide">
@@ -93,6 +99,8 @@
     <p>Rechtzeitig auf <b>Erledigt</b> klicken: Die Pflanze ist sofort reif und kommt mit <b>Ernten</b> in den Korb. Bist du zu spät, verwelkt sie. Dann hilft nur <b>Beet abräumen</b>, sie landet im Kompost.</p>
     <h3>Serie des Tages</h3>
     <p>Schaffst du Aufgaben in Folge, wächst unten links ein kleiner Blumengarten: ab <b>3</b> Aufgaben sieben Blumen, ab <b>6</b> kommen vier Schmetterlinge dazu, ab <b>10</b> zwei Bienen. Verpasst du eine Aufgabe, ist alles wieder weg. Um Mitternacht beginnt die Serie jeden Tag neu.</p>
+    <h3>Erntekorb</h3>
+    <p>Geerntete Pflanzen landen im Erntekorb. Klick auf den Korb, um deine erledigten Aufgaben zu sehen. Wenn etwas Neues drin ist, wackelt der Korb.</p>
     <h3>Sorten</h3>
     <ul id="guideSeeds"></ul>
     <p class="guide-note">Die Zeit läuft auch bei geschlossenem Browser weiter. Deine Pflanzen werden in diesem Browser gespeichert.</p>

@@ -109,7 +109,7 @@ const SEEDS = {
   },
 
   apple: {
-    name: "Apfelbaum", label: "2 Wochen", ms: 14 * DAY, pack: "#c9e6a6",
+    name: "Apfelbaum", label: "1 Woche", ms: 7 * DAY, pack: "#c9e6a6",
     draw(s) {
       const apple = (x, y, r = 4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#d8352f"/><path d="M${x} ${y - r} q1 -3 3 -3" stroke="#4a7a2a" stroke-width="1.2" fill="none"/><circle cx="${x - r * .35}" cy="${y - r * .3}" r="${r * .25}" fill="#fff" opacity=".4"/>`;
       const crown = (cx, cy, r) => `<circle cx="${cx - r * .6}" cy="${cy + r * .2}" r="${r * .7}" fill="#4b9a38"/><circle cx="${cx + r * .6}" cy="${cy + r * .2}" r="${r * .7}" fill="#4b9a38"/><circle cx="${cx}" cy="${cy - r * .3}" r="${r * .85}" fill="#58a63f"/><circle cx="${cx - r * .25}" cy="${cy - r * .5}" r="${r * .3}" fill="#7bc25a" opacity=".7"/>`;

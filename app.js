@@ -183,15 +183,33 @@ $("dlgRemove").addEventListener("click", async () => {
 });
 
 /* ---------- Korb ---------- */
+const harvestedDone = () => plants.filter((p) => p.harvested_at && p.completed_at).sort((x, y) => +new Date(y.harvested_at) - +new Date(x.harvested_at));
 function renderBasket() {
-  const counts = {}; let rotten = 0;
-  plants.filter((p) => p.harvested_at).forEach((p) => { if (p.completed_at) counts[p.seed_type] = (counts[p.seed_type] || 0) + 1; else rotten++; });
-  const keys = SEED_ORDER.filter((k) => counts[k]);
-  $("basketList").innerHTML = keys.length
-    ? keys.map((k) => `<span class="bk"><svg viewBox="0 0 100 100">${SEEDS[k].draw(4)}</svg>×${counts[k]}</span>`).join("")
-    : `<span class="empty">Noch nichts geerntet.</span>`;
+  const n = harvestedDone().length;
+  $("basketCount").textContent = n ? `${n} geerntet` : "";
+  // wackelt, solange es Neues gibt, das noch nicht angesehen wurde
+  $("basketBtn").classList.toggle("swing", n > lsGet("garden.basketSeen", 0));
+}
+function renderBasketDialog() {
+  const items = harvestedDone(), rotten = plants.filter((p) => p.harvested_at && !p.completed_at).length, counts = {};
+  items.forEach((p) => { counts[p.seed_type] = (counts[p.seed_type] || 0) + 1; });
+  $("basketSummary").innerHTML = SEED_ORDER.filter((k) => counts[k]).map((k) => `<span class="bk"><svg viewBox="0 0 100 100">${SEEDS[k].draw(4)}</svg>×${counts[k]}</span>`).join("");
+  const fmtDate = (iso) => new Date(iso).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  $("basketItems").innerHTML = items.length
+    ? items.map((p) => `<li><svg viewBox="0 0 100 100" class="di">${SEEDS[p.seed_type].draw(4)}</svg><span class="dt">${esc(p.task)}</span><small>${fmtDate(p.completed_at)}</small></li>`).join("")
+    : `<li class="empty">Noch nichts geerntet.</li>`;
   $("compost").textContent = rotten ? `🍂 Kompost: ${rotten} verpasst` : "";
 }
+
+/* ---------- Erntekorb zum Anklicken ---------- */
+const bdlg = $("basketDialog");
+$("basketBtn").addEventListener("click", () => {
+  renderBasketDialog();
+  lsSet("garden.basketSeen", harvestedDone().length); renderBasket();
+  bdlg.showModal();
+});
+$("basketClose").addEventListener("click", () => bdlg.close());
+bdlg.addEventListener("click", (e) => { if (e.target === bdlg) bdlg.close(); });
 
 /* ---------- Anleitung (Holzschild) ---------- */
 const guide = $("guideDialog");
