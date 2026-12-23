@@ -100,7 +100,7 @@ function bedHTML(n) {
   if (!p) return "";
   const i = info(p, now());
   const cls = [i.status, i.warn ? "droop" : ""].join(" ");
-  return `<div class="pwrap ${cls}">${plantSVG(p.seed_type, i.stage)}</div><span class="tag">${esc(p.task)}</span>`;
+  return `<div class="pwrap ${cls}">${plantSVG(p.seed_type, i.stage)}</div><span class="tag"><span class="tag-txt">${esc(p.task)}</span></span>`;
 }
 function bedKey(n) {
   const p = plantAt(n); if (!p) return "empty";
