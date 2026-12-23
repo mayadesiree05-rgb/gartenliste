@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gartenliste</title>
+<title>Mein To-Do Garten</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,7 +32,7 @@
   <div class="corner back" aria-hidden="true"><div class="flowers" id="flowers"></div></div>
 
   <header class="top">
-    <h1>🌱 Gartenliste</h1>
+    <h1><img class="logo" src="favicon.svg" alt="" width="50" height="32"> Mein To-Do Garten</h1>
     <div class="top-right">
       <span class="streak" id="streak" title="Aufgaben in Folge geschafft (heute). Ab 3 Blumen, ab 6 Schmetterlinge, ab 10 Bienen.">🌼 Serie heute: 0</span>
       <label class="test-toggle" title="Zeit läuft stark beschleunigt">
@@ -118,8 +119,6 @@
     <p>Schaffst du Aufgaben in Folge, wächst unten links ein kleiner Blumengarten: ab <b>3</b> Aufgaben sieben Blumen, ab <b>6</b> kommen vier Schmetterlinge dazu, ab <b>10</b> zwei Bienen. Verpasst du eine Aufgabe, ist alles wieder weg. Um Mitternacht beginnt die Serie jeden Tag neu.</p>
     <h3>Erntekorb</h3>
     <p>Geerntete Pflanzen landen im Erntekorb. Klick auf den Korb, um deine erledigten Aufgaben zu sehen. Wenn etwas Neues drin ist, wackelt der Korb.</p>
-    <h3>Sorten</h3>
-    <ul id="guideSeeds"></ul>
     <p class="guide-note">Die Zeit läuft auch bei geschlossenem Browser weiter. Deine Pflanzen werden in diesem Browser gespeichert.</p>
     <button class="btn" id="guideClose" type="button">Verstanden</button>
   </div>

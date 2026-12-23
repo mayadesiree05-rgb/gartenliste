@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 120 74">
+  <!-- Korb wie der Erntekorb: Henkel hinten -->
+  <path d="M18 28 Q60 -6 102 28" fill="none" stroke="#9a6a35" stroke-width="5" stroke-linecap="round"/>
+  <!-- Karotten (Grün oben, Spitze steckt im Korb) -->
+  <g transform="translate(27 10) rotate(-24)">
+    <path d="M-5 0 H5 L0 24 Z" fill="#f08a1c" stroke="#c96a0d" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M-3 7 h4 M-1.5 14 h3" stroke="#c96a0d" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M0 0 Q-6 -8 -11 -7 M0 0 Q0 -10 0 -15 M0 0 Q6 -8 11 -7" fill="none" stroke="#4b9a38" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(93 10) rotate(24)">
+    <path d="M-5 0 H5 L0 24 Z" fill="#f08a1c" stroke="#c96a0d" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M-3 7 h4 M-1.5 14 h3" stroke="#c96a0d" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M0 0 Q-6 -8 -11 -7 M0 0 Q0 -10 0 -15 M0 0 Q6 -8 11 -7" fill="none" stroke="#4b9a38" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <!-- Äpfel -->
+  <circle cx="42" cy="25" r="7.5" fill="#d8352f"/><path d="M42 17.5 q1 -3.5 4 -3.5" stroke="#4a7a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="39.5" cy="22.5" r="1.8" fill="#fff" opacity=".4"/>
+  <circle cx="78" cy="25" r="7.5" fill="#d8352f"/><path d="M78 17.5 q1 -3.5 4 -3.5" stroke="#4a7a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="75.5" cy="22.5" r="1.8" fill="#fff" opacity=".4"/>
+  <circle cx="60" cy="29" r="6.5" fill="#e8453a"/><path d="M60 22.5 q1 -3 3.5 -3" stroke="#4a7a2a" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="57.8" cy="27" r="1.6" fill="#fff" opacity=".4"/>
+  <!-- Korb vorne, genau wie der Erntekorb -->
+  <path d="M10 28 H110 L100 64 Q60 70 20 64Z" fill="#c8924e" stroke="#7a4d23" stroke-width="3"/>
+  <path d="M22 36 H98 M24 46 H96 M27 56 H93" stroke="#7a4d23" stroke-width="2" opacity=".7"/>
+</svg>

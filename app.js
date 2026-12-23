@@ -213,7 +213,6 @@ bdlg.addEventListener("click", (e) => { if (e.target === bdlg) bdlg.close(); });
 
 /* ---------- Anleitung (Holzschild) ---------- */
 const guide = $("guideDialog");
-$("guideSeeds").innerHTML = SEED_ORDER.map((k) => `<li><b>${SEEDS[k].name}</b>: ${SEEDS[k].label}</li>`).join("");
 // Das Schild baumelt auffällig, bis die Anleitung zum ersten Mal geöffnet wurde, danach versteckt es sich oben.
 const syncGuideHint = () => {
   const seen = lsGet("garden.guideSeen", false);

@@ -1,4 +1,4 @@
-# Gartenliste – To-do-Liste als Gartenspiel
+# Mein To-Do Garten – To-do-Liste als Gartenspiel
 
 Reines HTML/CSS/JS, kein Build, kein Backend, kein Login. Die Daten liegen im Browser.
 
